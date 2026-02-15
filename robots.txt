@@ -1,0 +1,63 @@
+# robots.txt — MHDI Cam Ranh (mhdicamranh.com)
+# Tối ưu cho Google, AI bots, social crawlers
+
+User-agent: *
+Allow: /
+Allow: /tin-tuc/
+Allow: /assets/images/
+Disallow: /admin/
+Disallow: /api/
+Disallow: /private/
+Disallow: /*.json$
+
+# Google
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 1
+
+# Google Images
+User-agent: Googlebot-Image
+Allow: /assets/images/
+
+# Bing
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 2
+
+# === AI / GEO Optimization ===
+# Cho phép Google AI Overview, Gemini, SGE crawl
+User-agent: Google-Extended
+Allow: /
+
+# ChatGPT / OpenAI
+User-agent: GPTBot
+Allow: /
+
+# Anthropic Claude
+User-agent: ClaudeBot
+Allow: /
+
+# Perplexity AI
+User-agent: PerplexityBot
+Allow: /
+
+# Meta AI
+User-agent: FacebookBot
+Allow: /
+
+# === Social Crawlers ===
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+# Zalo
+User-agent: ZaloBot
+Allow: /
+
+# Sitemap
+Sitemap: https://mhdicamranh.com/sitemap.xml
+
+# Host
+Host: https://mhdicamranh.com
