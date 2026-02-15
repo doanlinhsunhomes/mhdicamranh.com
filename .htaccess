@@ -1,0 +1,41 @@
+# .htaccess - MHDI Cam Ranh
+# Fix GSC Indexing Issues - 301 Redirects for broken Vietnamese URLs
+
+# Enable RewriteEngine
+RewriteEngine On
+
+# 301 Redirects for old broken URLs (Vietnamese paths)
+# Redirect "Thông Tin Sản Phẩm" folder to homepage
+RewriteRule ^Th%C3%B4ng%20Tin%20S%E1%BA%A3n%20Ph%E1%BA%A9m/.* / [R=301,L,NE]
+RewriteRule "^Thông Tin Sản Phẩm/.*" / [R=301,L]
+
+# Redirect "Video" folder to homepage
+RewriteRule ^Video/.* / [R=301,L]
+
+# Security: Deny access to sensitive files
+<FilesMatch "\.(htaccess|htpasswd|ini|log|sh|sql|bak|backup)$">
+    Require all denied
+</FilesMatch>
+
+# Prevent directory listing
+Options -Indexes
+
+# Cache static assets
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+# Enable Gzip compression
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>
+
+# Set UTF-8 encoding
+AddDefaultCharset UTF-8
